@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact ShieldXpert Waterproofing – get a free quote, schedule a site inspection, or ask our experts anything." />
+  <title>Contact Us – ShieldXpert Waterproofing</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+
+  <style>
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* FAQ accordion tweaks */
+    .faq-accordion .accordion-button {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--dark);
+      background: var(--white);
+      box-shadow: none !important;
+    }
+    .faq-accordion .accordion-button:not(.collapsed) {
+      color: var(--primary);
+      background: var(--light-bg);
+    }
+    .faq-accordion .accordion-button::after {
+      filter: hue-rotate(180deg);
+    }
+    .faq-accordion .accordion-item {
+      border: 1px solid var(--border-color) !important;
+      border-radius: var(--radius) !important;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .faq-accordion .accordion-body {
+      font-size: 0.875rem;
+      color: var(--body-text);
+      background: var(--light-bg-2);
+    }
+
+    /* Working hours table */
+    .hours-table td {
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+      border: none;
+      vertical-align: middle;
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .hours-table tr { border-bottom: 1px solid var(--border-color); }
+    .hours-table tr:last-child { border-bottom: none; }
+
+    /* WhatsApp floating button */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 88px;
+      right: 28px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+      z-index: 999;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover {
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.5);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-custom" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Waterproofing Logo" />
+      <span class="brand-text">
+        <span class="brand-name">ShieldXpert</span>
+        <span class="brand-tagline">Waterproofing Solutions</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a href="contact.html" class="btn-primary-custom">Get a Free Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE HERO
+════════════════════════════════════════════════ -->
+<section class="page-hero" aria-label="Contact page header">
+  <div class="container">
+    <div class="badge-custom mb-3" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);">
+      <i class="bi bi-chat-dots"></i> We're Here to Help
+    </div>
+    <h1>Contact Us</h1>
+    <p>Reach out for a free consultation, quote, or any waterproofing enquiry.</p>
+    <nav class="breadcrumb-custom" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <span class="current">Contact Us</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     QUICK CONTACT BAR
+════════════════════════════════════════════════ -->
+<section class="section-padding-sm" style="background:var(--light-bg);" aria-label="Quick contact">
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+
+      <div class="col-sm-6 col-lg-3">
+        <a href="tel:+971501234567" class="contact-info-item text-decoration-none d-flex">
+          <div class="contact-info-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div class="contact-info-text">
+            <h6>Call Us</h6>
+            <p>+971 50 123 4567</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <a href="https://wa.me/971501234567" target="_blank" rel="noopener noreferrer" class="contact-info-item text-decoration-none d-flex">
+          <div class="contact-info-icon" style="background:linear-gradient(135deg,#1a7a42,#25D366);"><i class="bi bi-whatsapp"></i></div>
+          <div class="contact-info-text">
+            <h6>WhatsApp</h6>
+            <p>+971 50 123 4567</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <a href="mailto:info@shieldxpert.ae" class="contact-info-item text-decoration-none d-flex">
+          <div class="contact-info-icon"><i class="bi bi-envelope-fill"></i></div>
+          <div class="contact-info-text">
+            <h6>Email Us</h6>
+            <p>info@shieldxpert.ae</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="contact-info-item d-flex">
+          <div class="contact-info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div class="contact-info-text">
+            <h6>Visit Us</h6>
+            <p>123 Sheikh Zayed Rd, Dubai</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT FORM + INFO
+════════════════════════════════════════════════ -->
+<section class="section-padding" aria-labelledby="contact-form-heading">
+  <div class="container">
+    <div class="row gy-5">
+
+      <!-- Contact Form -->
+      <div class="col-lg-7 fade-in-up">
+        <div class="contact-form-wrap">
+          <span class="section-label">Send Us a Message</span>
+          <h2 class="section-title" id="contact-form-heading" style="font-size:1.8rem;">Get Your Free Quote</h2>
+          <div class="section-divider"></div>
+          <p style="font-size:0.9rem;color:var(--muted);margin-bottom:1.75rem;">
+            Fill in the form below and one of our waterproofing specialists will get back to you
+            within 24 hours — usually much sooner.
+          </p>
+
+          <!-- Success message (hidden by default) -->
+          <div id="formSuccessMsg" class="form-success-msg mb-3" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            Thank you! Your message has been sent. We'll get back to you shortly.
+          </div>
+
+          <form id="contactForm" novalidate aria-label="Contact form">
+            <div class="row g-3">
+
+              <!-- Name -->
+              <div class="col-sm-6">
+                <label for="contactName" class="form-label">
+                  Full Name <span style="color:#e53e3e;">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="contactName"
+                  name="name"
+                  placeholder="e.g. Ahmed Al-Mansouri"
+                  autocomplete="name"
+                />
+                <div class="invalid-feedback">Please enter your full name.</div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-sm-6">
+                <label for="contactEmail" class="form-label">
+                  Email Address <span style="color:#e53e3e;">*</span>
+                </label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="contactEmail"
+                  name="email"
+                  placeholder="e.g. ahmed@example.com"
+                  autocomplete="email"
+                />
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-sm-6">
+                <label for="contactPhone" class="form-label">Phone Number</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="contactPhone"
+                  name="phone"
+                  placeholder="e.g. +971 50 123 4567"
+                  autocomplete="tel"
+                />
+                <div class="invalid-feedback">Please enter a valid phone number.</div>
+              </div>
+
+              <!-- Service -->
+              <div class="col-sm-6">
+                <label for="contactService" class="form-label">Service Required</label>
+                <select class="form-select" id="contactService" name="service">
+                  <option value="" disabled selected>Select a service…</option>
+                  <option value="roof">Roof Waterproofing</option>
+                  <option value="basement">Basement Waterproofing</option>
+                  <option value="bathroom">Bathroom Waterproofing</option>
+                  <option value="concrete">Concrete Repair & Protection</option>
+                  <option value="tank">Water Tank Waterproofing</option>
+                  <option value="balcony">Balcony & Deck Waterproofing</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+              </div>
+
+              <!-- Property Type -->
+              <div class="col-sm-6">
+                <label for="contactPropertyType" class="form-label">Property Type</label>
+                <select class="form-select" id="contactPropertyType" name="property_type">
+                  <option value="" disabled selected>Select property type…</option>
+                  <option value="villa">Villa / House</option>
+                  <option value="apartment">Apartment</option>
+                  <option value="commercial">Commercial Building</option>
+                  <option value="industrial">Industrial / Warehouse</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <!-- How did you hear -->
+              <div class="col-sm-6">
+                <label for="contactSource" class="form-label">How Did You Hear About Us?</label>
+                <select class="form-select" id="contactSource" name="source">
+                  <option value="" disabled selected>Select…</option>
+                  <option value="google">Google Search</option>
+                  <option value="referral">Friend / Referral</option>
+                  <option value="social">Social Media</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div class="col-12">
+                <label for="contactMessage" class="form-label">
+                  Message / Project Details <span style="color:#e53e3e;">*</span>
+                </label>
+                <textarea
+                  class="form-control"
+                  id="contactMessage"
+                  name="message"
+                  rows="5"
+                  placeholder="Please describe your waterproofing problem or project requirements…"
+                ></textarea>
+                <div class="invalid-feedback">Please write a message (at least 10 characters).</div>
+              </div>
+
+              <!-- Privacy note + Submit -->
+              <div class="col-12">
+                <p style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;">
+                  <i class="bi bi-lock-fill me-1" style="color:var(--accent);"></i>
+                  Your information is kept private and will never be shared with third parties.
+                </p>
+                <button type="submit" class="btn-primary-custom">
+                  <i class="bi bi-send-fill me-2"></i>Send Message
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right side info -->
+      <div class="col-lg-5 fade-in-up">
+
+        <!-- Business Hours -->
+        <div style="background:var(--white);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.75rem;box-shadow:var(--shadow-sm);margin-bottom:1.5rem;">
+          <h5 style="font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;">
+            <i class="bi bi-clock-fill" style="color:var(--accent);"></i> Business Hours
+          </h5>
+          <table class="hours-table w-100">
+            <tbody>
+              <tr><td>Monday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Tuesday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Wednesday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Thursday</td><td>8:00 AM – 6:00 PM</td></tr>
+              <tr><td>Friday</td><td>8:00 AM – 2:00 PM</td></tr>
+              <tr><td>Saturday</td><td>9:00 AM – 4:00 PM</td></tr>
+              <tr><td>Sunday</td><td style="color:var(--muted);font-weight:400;">Closed</td></tr>
+            </tbody>
+          </table>
+          <div class="highlight-box mt-3" style="font-size:0.825rem;">
+            <strong>Emergency?</strong> Call us any time — we offer 24/7 emergency support for
+            active leak situations.
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div style="background:var(--white);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:1.75rem;box-shadow:var(--shadow-sm);margin-bottom:1.5rem;">
+          <h5 style="font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;">
+            <i class="bi bi-map-fill" style="color:var(--accent);"></i> Our Location
+          </h5>
+          <div class="map-placeholder">
+            <i class="bi bi-geo-alt-fill"></i>
+            <div style="text-align:center;">
+              <strong style="color:var(--dark);font-size:0.9rem;">ShieldXpert Waterproofing</strong><br/>
+              <span style="font-size:0.8rem;">123 Sheikh Zayed Road, Dubai, UAE</span>
+            </div>
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+               class="btn-outline-primary-custom"
+               style="padding:0.45rem 1.2rem;font-size:0.8rem;margin-top:4px;">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Response promise -->
+        <div style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));border-radius:var(--radius-lg);padding:1.75rem;color:white;">
+          <h5 style="color:white;font-weight:700;margin-bottom:1rem;">Our Response Promise</h5>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-lightning-charge-fill" style="font-size:1.4rem;margin-top:2px;color:#7FDFF5;flex-shrink:0;"></i>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Within 2 Hours</strong>
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.75);">Initial acknowledgement of your enquiry</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <i class="bi bi-calendar-check-fill" style="font-size:1.4rem;margin-top:2px;color:#7FDFF5;flex-shrink:0;"></i>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Within 24 Hours</strong>
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.75);">Detailed response and quote discussion</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <i class="bi bi-house-check-fill" style="font-size:1.4rem;margin-top:2px;color:#7FDFF5;flex-shrink:0;"></i>
+            <div>
+              <strong style="font-size:0.9rem;display:block;">Same Week</strong>
+              <span style="font-size:0.8rem;color:rgba(255,255,255,0.75);">Free site inspection scheduled at your convenience</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FAQ SECTION
+════════════════════════════════════════════════ -->
+<section class="section-padding" style="background:var(--light-bg);" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle mx-auto">Quick answers to the questions we hear most often.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion faq-accordion" id="faqAccordion">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                How long does waterproofing typically last?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                The lifespan depends on the system and application. Our premium polyurethane and
+                sheet membrane systems last 15–25 years, while cementitious coatings typically last
+                10–15 years. All our work comes with a minimum 10-year warranty on workmanship and
+                materials.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                Do I need to vacate the property during waterproofing?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                In most cases, no. Roof and exterior work is done without disturbing occupants.
+                Interior bathroom or basement work may require the affected area to be cleared
+                for 1–3 days. Our team will advise you specifically during the site assessment.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                Do you provide a warranty for your work?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes. All ShieldXpert projects come with a written workmanship warranty of up to
+                10 years, depending on the system applied. Material manufacturer warranties may
+                extend beyond this. Warranty details are provided in writing before work begins.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">
+                How quickly can you start work after the quote?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Once you accept our quote, we can typically mobilize within 3–7 working days.
+                For emergency leak situations, we can often respond within 24 hours. Scheduling
+                depends on project scope and current workload.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">
+                Are your materials safe for children and pets?
+              </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes. Once fully cured, all our products are safe. We use low-VOC and
+                environmentally responsible formulations wherever possible. For water tanks and
+                potable water contact applications, we exclusively use food-safe, NSF-compliant
+                materials. We'll advise on any curing/ventilation time required.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false">
+                Do you handle both residential and commercial projects?
+              </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Absolutely. We have dedicated teams for both residential properties (villas,
+                apartments, townhouses) and large-scale commercial, industrial, and infrastructure
+                projects. Our experience spans everything from single-bathroom treatments to
+                multi-storey building envelope waterproofing.
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /faqAccordion -->
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <p style="color:var(--muted);font-size:0.9rem;">Still have questions?</p>
+      <a href="tel:+971501234567" class="btn-primary-custom">
+        <i class="bi bi-telephone-fill me-2"></i>Speak to an Expert
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Final call to action">
+  <div class="container text-center">
+    <h2>Let's Protect Your Property Together</h2>
+    <p class="mb-4">
+      Don't let water damage cost you more than it should. Contact us today for a free,
+      no-obligation assessment.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="tel:+971501234567" class="btn-primary-custom" style="background:white;color:var(--primary);box-shadow:0 4px 14px rgba(0,0,0,0.15);">
+        <i class="bi bi-telephone-fill me-2"></i>Call +971 50 123 4567
+      </a>
+      <a href="mailto:info@shieldxpert.ae" class="btn-outline-custom">
+        <i class="bi bi-envelope-fill me-2"></i>Email Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">
+          <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Logo" />
+          <p>ShieldXpert Waterproofing delivers professional, long-lasting waterproofing solutions for residential and commercial properties across the UAE.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <h5>Our Services</h5>
+        <ul class="footer-links">
+          <li><a href="services.html#roof">Roof Waterproofing</a></li>
+          <li><a href="services.html#basement">Basement Waterproofing</a></li>
+          <li><a href="services.html#bathroom">Bathroom Waterproofing</a></li>
+          <li><a href="services.html#concrete">Concrete Repair</a></li>
+          <li><a href="services.html#tank">Water Tank Waterproofing</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Contact Us</h5>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>123 Sheikh Zayed Road, Dubai, UAE</span></div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><span>+971 50 123 4567</span></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>info@shieldxpert.ae</span></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Mon – Sat: 8:00 AM – 6:00 PM</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6"><p>© 2026 ShieldXpert Waterproofing. All rights reserved.</p></div>
+        <div class="col-md-6 text-md-end"><p>Designed with <i class="bi bi-heart-fill" style="color:#17A2C4;"></i> for quality craftsmanship.</p></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/971501234567"
+   class="whatsapp-btn"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat on WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

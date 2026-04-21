@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore ShieldXpert's full range of waterproofing services – roof, basement, bathroom, concrete repair, water tank, and more." />
+  <title>Services – ShieldXpert Waterproofing</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+
+  <style>
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in-up:nth-child(3) { transition-delay: 0.2s; }
+
+    /* Full-detail service block */
+    .service-detail-block {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      margin-bottom: 2.5rem;
+      transition: var(--transition);
+    }
+    .service-detail-block:hover { box-shadow: var(--shadow-lg); }
+
+    .service-detail-img {
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-detail-img .svc-icon-big {
+      font-size: 5.5rem;
+      color: white;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.2));
+      position: relative;
+      z-index: 2;
+    }
+
+    .service-detail-img .svc-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 50px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+      letter-spacing: 0.04em;
+    }
+
+    .service-detail-body { padding: 2rem 2.25rem; }
+    .service-detail-body .service-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .service-detail-body h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .service-detail-body p  { font-size: 0.9rem; color: var(--body-text); margin-bottom: 1rem; }
+
+    .service-features {
+      list-style: none;
+      padding: 0; margin: 0 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .service-features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--body-text);
+    }
+    .service-features li i { color: var(--accent); font-size: 0.85rem; flex-shrink: 0; }
+
+    @media (max-width:575px) {
+      .service-features { grid-template-columns: 1fr; }
+    }
+
+    /* Materials tag row */
+    .material-tag {
+      display: inline-block;
+      background: var(--light-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 0 4px 6px 0;
+    }
+
+    /* Sticky service nav */
+    .service-nav {
+      position: sticky;
+      top: 80px;
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .service-nav h6 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .service-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--body-text);
+      transition: var(--transition);
+      margin-bottom: 4px;
+    }
+    .service-nav-link:hover, .service-nav-link.active {
+      background: var(--light-bg);
+      color: var(--primary);
+    }
+    .service-nav-link i { color: var(--accent); font-size: 1rem; }
+    .service-nav-cta {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-custom" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Waterproofing Logo" />
+      <span class="brand-text">
+        <span class="brand-name">ShieldXpert</span>
+        <span class="brand-tagline">Waterproofing Solutions</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a href="contact.html" class="btn-primary-custom">Get a Free Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE HERO
+════════════════════════════════════════════════ -->
+<section class="page-hero" aria-label="Services page header">
+  <div class="container">
+    <div class="badge-custom mb-3" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);">
+      <i class="bi bi-tools"></i> Professional Waterproofing
+    </div>
+    <h1>Our Services</h1>
+    <p>Comprehensive waterproofing solutions for every structure and surface.</p>
+    <nav class="breadcrumb-custom" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <span class="current">Services</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SERVICE OVERVIEW CARDS
+════════════════════════════════════════════════ -->
+<section class="section-padding-sm" style="background:var(--light-bg);" aria-label="Service overview">
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+      <div class="col-auto">
+        <a href="#roof" class="btn-outline-primary-custom" style="padding:0.5rem 1.2rem;font-size:0.85rem;">
+          <i class="bi bi-house-roof me-2"></i>Roof
+        </a>
+      </div>
+      <div class="col-auto">
+        <a href="#basement" class="btn-outline-primary-custom" style="padding:0.5rem 1.2rem;font-size:0.85rem;">
+          <i class="bi bi-grid-1x2 me-2"></i>Basement
+        </a>
+      </div>
+      <div class="col-auto">
+        <a href="#bathroom" class="btn-outline-primary-custom" style="padding:0.5rem 1.2rem;font-size:0.85rem;">
+          <i class="bi bi-droplet-half me-2"></i>Bathroom
+        </a>
+      </div>
+      <div class="col-auto">
+        <a href="#concrete" class="btn-outline-primary-custom" style="padding:0.5rem 1.2rem;font-size:0.85rem;">
+          <i class="bi bi-bricks me-2"></i>Concrete Repair
+        </a>
+      </div>
+      <div class="col-auto">
+        <a href="#tank" class="btn-outline-primary-custom" style="padding:0.5rem 1.2rem;font-size:0.85rem;">
+          <i class="bi bi-droplet me-2"></i>Water Tank
+        </a>
+      </div>
+      <div class="col-auto">
+        <a href="#balcony" class="btn-outline-primary-custom" style="padding:0.5rem 1.2rem;font-size:0.85rem;">
+          <i class="bi bi-building me-2"></i>Balcony & Deck
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SERVICES DETAIL
+════════════════════════════════════════════════ -->
+<section class="section-padding" aria-labelledby="services-detail-heading">
+  <div class="container">
+    <div class="row">
+
+      <!-- Sidebar navigation (desktop) -->
+      <div class="col-lg-3 d-none d-lg-block">
+        <div class="service-nav" aria-label="Service navigation">
+          <h6>Jump to Service</h6>
+          <a href="#roof"     class="service-nav-link"><i class="bi bi-house-roof"></i>Roof Waterproofing</a>
+          <a href="#basement" class="service-nav-link"><i class="bi bi-grid-1x2"></i>Basement Waterproofing</a>
+          <a href="#bathroom" class="service-nav-link"><i class="bi bi-droplet-half"></i>Bathroom Waterproofing</a>
+          <a href="#concrete" class="service-nav-link"><i class="bi bi-bricks"></i>Concrete Repair</a>
+          <a href="#tank"     class="service-nav-link"><i class="bi bi-droplet"></i>Water Tank</a>
+          <a href="#balcony"  class="service-nav-link"><i class="bi bi-building"></i>Balcony & Deck</a>
+          <div class="service-nav-cta">
+            <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Not sure which service you need?</p>
+            <a href="contact.html" class="btn-primary-custom d-block text-center" style="font-size:0.85rem;padding:0.6rem 1rem;">
+              Free Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="col-lg-9">
+        <div class="visually-hidden" id="services-detail-heading">Detailed Services</div>
+
+        <!-- ── 1. Roof Waterproofing ── -->
+        <div id="roof" class="service-detail-block fade-in-up">
+          <div class="service-detail-img" style="background:linear-gradient(135deg,#1B4F66,#2C6E8A);">
+            <i class="bi bi-house-roof svc-icon-big"></i>
+            <span class="svc-badge">Most Popular</span>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-number">Service 01</p>
+            <h3>Roof Waterproofing</h3>
+            <p>
+              A properly waterproofed roof is your building's first line of defense against water damage.
+              ShieldXpert's roof waterproofing systems use high-performance membranes, coatings, and
+              sealants specifically engineered for UAE's climate extremes — from intense UV exposure
+              to heavy seasonal rains.
+            </p>
+            <p>
+              Whether it's a flat concrete roof, sloped structure, or a large commercial terrace, we
+              design and apply the optimal system to prevent leakage, extend roof lifespan, and
+              reduce maintenance costs significantly.
+            </p>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.75rem;">What's Included:</h6>
+            <ul class="service-features">
+              <li><i class="bi bi-check-circle-fill"></i>Full surface inspection & diagnosis</li>
+              <li><i class="bi bi-check-circle-fill"></i>Crack & joint repair before application</li>
+              <li><i class="bi bi-check-circle-fill"></i>Primer coat application</li>
+              <li><i class="bi bi-check-circle-fill"></i>Liquid or sheet membrane systems</li>
+              <li><i class="bi bi-check-circle-fill"></i>UV-resistant protective coating</li>
+              <li><i class="bi bi-check-circle-fill"></i>Water ponding test on completion</li>
+              <li><i class="bi bi-check-circle-fill"></i>Post-installation inspection report</li>
+              <li><i class="bi bi-check-circle-fill"></i>Up to 10-year warranty</li>
+            </ul>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.5rem;">Materials Used:</h6>
+            <div class="mb-3">
+              <span class="material-tag">Polyurethane Membrane</span>
+              <span class="material-tag">Bituminous Sheet</span>
+              <span class="material-tag">Acrylic Coating</span>
+              <span class="material-tag">Crystalline Slurry</span>
+            </div>
+
+            <a href="contact.html" class="btn-primary-custom">Request a Quote</a>
+          </div>
+        </div>
+
+        <!-- ── 2. Basement Waterproofing ── -->
+        <div id="basement" class="service-detail-block fade-in-up">
+          <div class="service-detail-img" style="background:linear-gradient(135deg,#1A5E75,#2C7A8F);">
+            <i class="bi bi-grid-1x2 svc-icon-big"></i>
+            <span class="svc-badge">Commercial & Residential</span>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-number">Service 02</p>
+            <h3>Basement Waterproofing</h3>
+            <p>
+              Basement moisture problems can lead to mold growth, structural damage, and unhealthy
+              indoor air quality. ShieldXpert offers both interior and exterior basement waterproofing
+              systems tailored to the severity of the issue and the existing structure.
+            </p>
+            <p>
+              From negative-side injection systems for active leaks to full exterior tanking membranes
+              for new constructions, our specialists select and apply the most appropriate solution
+              to ensure a permanently dry and safe basement environment.
+            </p>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.75rem;">What's Included:</h6>
+            <ul class="service-features">
+              <li><i class="bi bi-check-circle-fill"></i>Moisture & hydrostatic pressure assessment</li>
+              <li><i class="bi bi-check-circle-fill"></i>Interior drainage channel systems</li>
+              <li><i class="bi bi-check-circle-fill"></i>Exterior tanking membrane</li>
+              <li><i class="bi bi-check-circle-fill"></i>Crack injection (epoxy/polyurethane)</li>
+              <li><i class="bi bi-check-circle-fill"></i>Cementitious waterproofing coatings</li>
+              <li><i class="bi bi-check-circle-fill"></i>Sump pump installation (if needed)</li>
+              <li><i class="bi bi-check-circle-fill"></i>Mold treatment & prevention</li>
+              <li><i class="bi bi-check-circle-fill"></i>Comprehensive warranty coverage</li>
+            </ul>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.5rem;">Materials Used:</h6>
+            <div class="mb-3">
+              <span class="material-tag">Cementitious Coating</span>
+              <span class="material-tag">Epoxy Injection</span>
+              <span class="material-tag">Drainage Membrane</span>
+              <span class="material-tag">Polyurethane Foam</span>
+            </div>
+
+            <a href="contact.html" class="btn-primary-custom">Request a Quote</a>
+          </div>
+        </div>
+
+        <!-- ── 3. Bathroom Waterproofing ── -->
+        <div id="bathroom" class="service-detail-block fade-in-up">
+          <div class="service-detail-img" style="background:linear-gradient(135deg,#0E7A96,#17A2C4);">
+            <i class="bi bi-droplet-half svc-icon-big"></i>
+            <span class="svc-badge">Wet Area Specialist</span>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-number">Service 03</p>
+            <h3>Bathroom Waterproofing</h3>
+            <p>
+              Wet areas such as bathrooms, showers, and utility rooms are highly susceptible to water
+              infiltration behind tiles and flooring. ShieldXpert's bathroom waterproofing creates an
+              impermeable barrier beneath the tile that protects subfloors, walls, and adjacent rooms
+              from water damage.
+            </p>
+            <p>
+              We use flexible sheet membranes and liquid-applied systems that bond directly to the
+              substrate, flex with building movement, and remain durable for decades — even in
+              high-humidity environments.
+            </p>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.75rem;">What's Included:</h6>
+            <ul class="service-features">
+              <li><i class="bi bi-check-circle-fill"></i>Sub-tile membrane application</li>
+              <li><i class="bi bi-check-circle-fill"></i>Floor-wall junction sealing</li>
+              <li><i class="bi bi-check-circle-fill"></i>Shower tray waterproofing</li>
+              <li><i class="bi bi-check-circle-fill"></i>Wet area wall treatment</li>
+              <li><i class="bi bi-check-circle-fill"></i>Grout joint protection</li>
+              <li><i class="bi bi-check-circle-fill"></i>Flood test before tile installation</li>
+              <li><i class="bi bi-check-circle-fill"></i>Odor & mold prevention</li>
+              <li><i class="bi bi-check-circle-fill"></i>10-year system warranty</li>
+            </ul>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.5rem;">Materials Used:</h6>
+            <div class="mb-3">
+              <span class="material-tag">Liquid Membrane</span>
+              <span class="material-tag">Sheet Membrane</span>
+              <span class="material-tag">Flexible Sealant</span>
+              <span class="material-tag">Anti-Mold Primer</span>
+            </div>
+
+            <a href="contact.html" class="btn-primary-custom">Request a Quote</a>
+          </div>
+        </div>
+
+        <!-- ── 4. Concrete Repair & Protection ── -->
+        <div id="concrete" class="service-detail-block fade-in-up">
+          <div class="service-detail-img" style="background:linear-gradient(135deg,#155A72,#2C6E8A);">
+            <i class="bi bi-bricks svc-icon-big"></i>
+            <span class="svc-badge">Structural Protection</span>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-number">Service 04</p>
+            <h3>Concrete Repair & Protection</h3>
+            <p>
+              Cracked, spalled, or deteriorating concrete is not just an aesthetic problem — it exposes
+              reinforcement steel to corrosion and compromises structural integrity. ShieldXpert's
+              concrete repair division specializes in restoring and protecting concrete to its original
+              strength or beyond.
+            </p>
+            <p>
+              We use polymer-modified repair mortars, epoxy crack injection, and protective surface
+              coatings to halt deterioration and extend the service life of any concrete structure.
+            </p>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.75rem;">What's Included:</h6>
+            <ul class="service-features">
+              <li><i class="bi bi-check-circle-fill"></i>Structural damage assessment</li>
+              <li><i class="bi bi-check-circle-fill"></i>Crack mapping & classification</li>
+              <li><i class="bi bi-check-circle-fill"></i>Epoxy & PU crack injection</li>
+              <li><i class="bi bi-check-circle-fill"></i>Polymer repair mortar application</li>
+              <li><i class="bi bi-check-circle-fill"></i>Carbonation prevention treatment</li>
+              <li><i class="bi bi-check-circle-fill"></i>Corrosion inhibitor application</li>
+              <li><i class="bi bi-check-circle-fill"></i>Surface protective coating</li>
+              <li><i class="bi bi-check-circle-fill"></i>Post-repair quality report</li>
+            </ul>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.5rem;">Materials Used:</h6>
+            <div class="mb-3">
+              <span class="material-tag">Epoxy Resin</span>
+              <span class="material-tag">Repair Mortar</span>
+              <span class="material-tag">Corrosion Inhibitor</span>
+              <span class="material-tag">Penetrating Sealer</span>
+            </div>
+
+            <a href="contact.html" class="btn-primary-custom">Request a Quote</a>
+          </div>
+        </div>
+
+        <!-- ── 5. Water Tank Waterproofing ── -->
+        <div id="tank" class="service-detail-block fade-in-up">
+          <div class="service-detail-img" style="background:linear-gradient(135deg,#104F65,#1E7A96);">
+            <i class="bi bi-droplet svc-icon-big"></i>
+            <span class="svc-badge">Safe for Potable Water</span>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-number">Service 05</p>
+            <h3>Water Tank Waterproofing</h3>
+            <p>
+              Leaking water tanks lead to water loss, contamination risk, and structural damage.
+              ShieldXpert uses potable-water safe, non-toxic coating systems to seal and protect
+              underground, overhead, and rooftop water tanks of all sizes.
+            </p>
+            <p>
+              Our systems comply with international health and safety standards for drinking water
+              contact and are formulated to resist biological growth and chemical attack.
+            </p>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.75rem;">What's Included:</h6>
+            <ul class="service-features">
+              <li><i class="bi bi-check-circle-fill"></i>Tank interior cleaning & preparation</li>
+              <li><i class="bi bi-check-circle-fill"></i>Joint & crack repair</li>
+              <li><i class="bi bi-check-circle-fill"></i>Cementitious waterproof coating</li>
+              <li><i class="bi bi-check-circle-fill"></i>Potable water-safe sealants</li>
+              <li><i class="bi bi-check-circle-fill"></i>Anti-bacterial treatment layer</li>
+              <li><i class="bi bi-check-circle-fill"></i>Leak-tight fill and cure test</li>
+              <li><i class="bi bi-check-circle-fill"></i>Meets NSF/WHO water safety standards</li>
+              <li><i class="bi bi-check-circle-fill"></i>Long-term waterproofing warranty</li>
+            </ul>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.5rem;">Materials Used:</h6>
+            <div class="mb-3">
+              <span class="material-tag">Food-Safe Coating</span>
+              <span class="material-tag">Cementitious Membrane</span>
+              <span class="material-tag">Epoxy Lining</span>
+              <span class="material-tag">Crystalline Additive</span>
+            </div>
+
+            <a href="contact.html" class="btn-primary-custom">Request a Quote</a>
+          </div>
+        </div>
+
+        <!-- ── 6. Balcony & Deck Waterproofing ── -->
+        <div id="balcony" class="service-detail-block fade-in-up">
+          <div class="service-detail-img" style="background:linear-gradient(135deg,#1A6B85,#17A2C4);">
+            <i class="bi bi-building svc-icon-big"></i>
+            <span class="svc-badge">Outdoor Specialist</span>
+          </div>
+          <div class="service-detail-body">
+            <p class="service-number">Service 06</p>
+            <h3>Balcony & Deck Waterproofing</h3>
+            <p>
+              Balconies and outdoor decks are constantly exposed to rainfall, UV radiation, thermal
+              movement, and foot traffic — making them among the most challenging areas to waterproof
+              effectively. ShieldXpert specializes in durable, trafficable membrane systems that
+              provide long-lasting protection without compromising appearance.
+            </p>
+            <p>
+              Whether tiled, paved, or left as exposed concrete, our systems are designed to
+              accommodate structural movement and maintain a watertight seal season after season.
+            </p>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.75rem;">What's Included:</h6>
+            <ul class="service-features">
+              <li><i class="bi bi-check-circle-fill"></i>Surface preparation & cleaning</li>
+              <li><i class="bi bi-check-circle-fill"></i>Movement joint detailing</li>
+              <li><i class="bi bi-check-circle-fill"></i>Trafficable membrane application</li>
+              <li><i class="bi bi-check-circle-fill"></i>UV-stable topcoat finish</li>
+              <li><i class="bi bi-check-circle-fill"></i>Slip-resistant surface option</li>
+              <li><i class="bi bi-check-circle-fill"></i>Drainage slope correction</li>
+              <li><i class="bi bi-check-circle-fill"></i>Compatible with tile & pavers</li>
+              <li><i class="bi bi-check-circle-fill"></i>Warranty included</li>
+            </ul>
+
+            <h6 style="font-weight:700;color:var(--dark);margin-bottom:0.5rem;">Materials Used:</h6>
+            <div class="mb-3">
+              <span class="material-tag">Polyurethane Deck Coat</span>
+              <span class="material-tag">Fibreglass Mat</span>
+              <span class="material-tag">Elastomeric Membrane</span>
+              <span class="material-tag">UV Topcoat</span>
+            </div>
+
+            <a href="contact.html" class="btn-primary-custom">Request a Quote</a>
+          </div>
+        </div>
+
+      </div><!-- /col-lg-9 -->
+    </div><!-- /row -->
+  </div><!-- /container -->
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHY WATERPROOF — HIGHLIGHT
+════════════════════════════════════════════════ -->
+<section class="section-padding" style="background:var(--light-bg);" aria-label="Why waterproofing matters">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Education</span>
+      <h2 class="section-title">Why Waterproofing Matters</h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 fade-in-up">
+        <div class="card-custom text-center">
+          <div class="card-icon mx-auto"><i class="bi bi-shield-exclamation"></i></div>
+          <h5>Prevents Structural Damage</h5>
+          <p style="font-size:0.875rem;color:var(--muted);">Water infiltration causes concrete carbonation, rebar corrosion, and long-term structural deterioration that costs far more to repair than to prevent.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="card-custom text-center">
+          <div class="card-icon mx-auto"><i class="bi bi-lungs"></i></div>
+          <h5>Improves Indoor Health</h5>
+          <p style="font-size:0.875rem;color:var(--muted);">Moisture enables mold and mildew growth, which severely impacts indoor air quality and can cause respiratory health issues for occupants.</p>
+        </div>
+      </div>
+      <div class="col-md-4 fade-in-up">
+        <div class="card-custom text-center">
+          <div class="card-icon mx-auto"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5>Increases Property Value</h5>
+          <p style="font-size:0.875rem;color:var(--muted);">A certified waterproofing system adds measurable value to your property and is increasingly required by building inspectors and property buyers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="container text-center">
+    <h2>Not Sure Which Service You Need?</h2>
+    <p class="mb-4">Our experts will assess your property and recommend the best solution — at no cost.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="contact.html" class="btn-primary-custom" style="background:white;color:var(--primary);box-shadow:0 4px 14px rgba(0,0,0,0.15);">
+        Get Free Assessment
+      </a>
+      <a href="tel:+971501234567" class="btn-outline-custom">
+        <i class="bi bi-telephone-fill me-2"></i>Call Us Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">
+          <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Logo" />
+          <p>ShieldXpert Waterproofing delivers professional, long-lasting waterproofing solutions for residential and commercial properties across the UAE.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <h5>Our Services</h5>
+        <ul class="footer-links">
+          <li><a href="#roof">Roof Waterproofing</a></li>
+          <li><a href="#basement">Basement Waterproofing</a></li>
+          <li><a href="#bathroom">Bathroom Waterproofing</a></li>
+          <li><a href="#concrete">Concrete Repair</a></li>
+          <li><a href="#tank">Water Tank Waterproofing</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Contact Us</h5>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>123 Sheikh Zayed Road, Dubai, UAE</span></div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><span>+971 50 123 4567</span></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>info@shieldxpert.ae</span></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Mon – Sat: 8:00 AM – 6:00 PM</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6"><p>© 2026 ShieldXpert Waterproofing. All rights reserved.</p></div>
+        <div class="col-md-6 text-md-end"><p>Designed with <i class="bi bi-heart-fill" style="color:#17A2C4;"></i> for quality craftsmanship.</p></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

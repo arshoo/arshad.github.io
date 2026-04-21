@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn about ShieldXpert Waterproofing – our story, mission, values, and the expert team behind every project." />
+  <title>About Us – ShieldXpert Waterproofing</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+
+  <style>
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-in-up:nth-child(4) { transition-delay: 0.3s; }
+
+    /* Timeline */
+    .timeline { position: relative; padding: 0; list-style: none; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 22px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary), var(--accent));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2rem 60px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 8px; top: 4px;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(44,110,138,0.3);
+    }
+    .timeline-year {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-item h5 { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .timeline-item p  { font-size: 0.875rem; color: var(--muted); margin: 0; }
+
+    /* Mission/Vision cards */
+    .mv-card {
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      height: 100%;
+      transition: var(--transition);
+    }
+    .mv-card:hover { transform: translateY(-4px); }
+    .mv-card .mv-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .mv-card h4 { font-weight: 800; margin-bottom: 0.75rem; }
+    .mv-card p  { font-size: 0.9rem; margin: 0; line-height: 1.8; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-custom" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Waterproofing Logo" />
+      <span class="brand-text">
+        <span class="brand-name">ShieldXpert</span>
+        <span class="brand-tagline">Waterproofing Solutions</span>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a href="contact.html" class="btn-primary-custom">Get a Free Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE HERO
+════════════════════════════════════════════════ -->
+<section class="page-hero" aria-label="About Us page header">
+  <div class="container">
+    <div class="badge-custom mb-3" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);">
+      <i class="bi bi-building"></i> Our Company
+    </div>
+    <h1>About ShieldXpert</h1>
+    <p>15+ years of protecting properties with expert waterproofing solutions.</p>
+    <nav class="breadcrumb-custom" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep"><i class="bi bi-chevron-right"></i></span>
+      <span class="current">About Us</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     COMPANY INTRODUCTION
+════════════════════════════════════════════════ -->
+<section class="section-padding" aria-labelledby="intro-heading">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <!-- Visual side -->
+      <div class="col-lg-5">
+        <div style="background:linear-gradient(135deg,var(--light-bg),var(--white));border-radius:var(--radius-lg);padding:3rem 2rem;text-align:center;border:1px solid var(--border-color);box-shadow:var(--shadow-md);">
+          <i class="bi bi-house-check-fill" style="font-size:5rem;color:var(--primary);display:block;margin-bottom:1.5rem;"></i>
+          <h3 style="color:var(--dark);font-weight:800;margin-bottom:0.5rem;">ShieldXpert Waterproofing</h3>
+          <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;">Established 2010 · Dubai, UAE</p>
+
+          <div class="row g-3 text-center">
+            <div class="col-6">
+              <div style="background:var(--light-bg);border-radius:var(--radius);padding:1rem;">
+                <div style="font-size:1.75rem;font-weight:800;color:var(--primary);">500+</div>
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:500;">Projects</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:var(--light-bg);border-radius:var(--radius);padding:1rem;">
+                <div style="font-size:1.75rem;font-weight:800;color:var(--primary);">15+</div>
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:500;">Years</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:var(--light-bg);border-radius:var(--radius);padding:1rem;">
+                <div style="font-size:1.75rem;font-weight:800;color:var(--primary);">98%</div>
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:500;">Satisfaction</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:var(--light-bg);border-radius:var(--radius);padding:1rem;">
+                <div style="font-size:1.75rem;font-weight:800;color:var(--primary);">50+</div>
+                <div style="font-size:0.78rem;color:var(--muted);font-weight:500;">Team Members</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text side -->
+      <div class="col-lg-6 offset-lg-1">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title" id="intro-heading">Who We Are</h2>
+        <div class="section-divider"></div>
+
+        <p>
+          Founded in 2010, <strong>ShieldXpert Waterproofing</strong> has grown from a small
+          specialized team to one of the UAE's most trusted waterproofing companies. We serve
+          residential villas, commercial buildings, and large-scale infrastructure projects
+          across Dubai, Abu Dhabi, Sharjah, and beyond.
+        </p>
+        <p>
+          Our approach is simple: identify the real cause of moisture problems, then apply the
+          most durable, technically appropriate solution — using only proven, high-quality materials.
+          We don't believe in temporary fixes. Every project we undertake is treated as if it were
+          our own home.
+        </p>
+
+        <div class="highlight-box mt-4">
+          <strong style="color:var(--dark);">Our Commitment:</strong>
+          <p style="margin:0.4rem 0 0;font-size:0.9rem;">
+            We guarantee all workmanship and offer up to <strong>10-year warranties</strong> on
+            selected systems. Your investment is protected long after we leave the site.
+          </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="services.html" class="btn-primary-custom">Our Services</a>
+          <a href="contact.html" class="btn-outline-primary-custom">Contact Us</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MISSION · VISION · VALUES
+════════════════════════════════════════════════ -->
+<section class="section-padding" style="background:var(--light-bg);" aria-labelledby="mvv-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">What Drives Us</span>
+      <h2 class="section-title" id="mvv-heading">Mission, Vision & Values</h2>
+      <div class="section-divider center"></div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Mission -->
+      <div class="col-md-4 fade-in-up">
+        <div class="mv-card" style="background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:white;">
+          <span class="mv-icon">🎯</span>
+          <h4 style="color:white;">Our Mission</h4>
+          <p style="color:rgba(255,255,255,0.85);">
+            To provide the highest-quality waterproofing solutions that protect properties,
+            preserve structural integrity, and give our clients lasting peace of mind — delivered
+            with professionalism, transparency, and care.
+          </p>
+        </div>
+      </div>
+
+      <!-- Vision -->
+      <div class="col-md-4 fade-in-up">
+        <div class="mv-card" style="background:linear-gradient(135deg,var(--accent-dark),var(--accent));color:white;">
+          <span class="mv-icon">🔭</span>
+          <h4 style="color:white;">Our Vision</h4>
+          <p style="color:rgba(255,255,255,0.85);">
+            To be the most trusted and innovative waterproofing company in the Middle East,
+            setting industry benchmarks in quality, sustainability, and client satisfaction — one
+            property at a time.
+          </p>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="col-md-4 fade-in-up">
+        <div class="mv-card" style="background:var(--white);border:1px solid var(--border-color);box-shadow:var(--shadow-md);">
+          <span class="mv-icon">⭐</span>
+          <h4>Our Core Values</h4>
+          <ul style="list-style:none;padding:0;margin:0;font-size:0.875rem;color:var(--body-text);">
+            <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check-circle-fill" style="color:var(--accent);"></i> Integrity in every project</li>
+            <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check-circle-fill" style="color:var(--accent);"></i> Excellence in craftsmanship</li>
+            <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check-circle-fill" style="color:var(--accent);"></i> Client-first approach</li>
+            <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check-circle-fill" style="color:var(--accent);"></i> Safety above all else</li>
+            <li class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-check-circle-fill" style="color:var(--accent);"></i> Sustainable materials</li>
+            <li class="d-flex align-items-center gap-2 mb-0"><i class="bi bi-check-circle-fill" style="color:var(--accent);"></i> Continuous innovation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     VALUE PROPOSITIONS
+════════════════════════════════════════════════ -->
+<section class="section-padding" aria-labelledby="values-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">What Sets Us Apart</span>
+      <h2 class="section-title" id="values-heading">The ShieldXpert Difference</h2>
+      <div class="section-divider center"></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="value-card">
+          <span class="value-icon">🏆</span>
+          <h5>Award-Winning Quality</h5>
+          <p style="font-size:0.875rem;color:var(--muted);">Recognized for excellence in waterproofing by industry bodies across the UAE.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="value-card">
+          <span class="value-icon">🔬</span>
+          <h5>Advanced Technology</h5>
+          <p style="font-size:0.875rem;color:var(--muted);">We use the latest membrane systems, crystalline technology, and injection methods.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="value-card">
+          <span class="value-icon">🌱</span>
+          <h5>Eco-Conscious Products</h5>
+          <p style="font-size:0.875rem;color:var(--muted);">All materials are low-VOC, environmentally responsible, and LEED-compliant where possible.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="value-card">
+          <span class="value-icon">📋</span>
+          <h5>Documented Process</h5>
+          <p style="font-size:0.875rem;color:var(--muted);">Full project documentation, site photos, and test reports provided for every job.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     COMPANY TIMELINE
+════════════════════════════════════════════════ -->
+<section class="section-padding" style="background:var(--light-bg);" aria-labelledby="timeline-heading">
+  <div class="container">
+    <div class="row gy-5">
+      <div class="col-lg-5">
+        <span class="section-label">Our Journey</span>
+        <h2 class="section-title" id="timeline-heading">Growing Through Excellence</h2>
+        <div class="section-divider"></div>
+        <p>
+          From a two-man startup to a team of over 50 specialists, ShieldXpert's journey
+          has been driven by a relentless commitment to quality and client satisfaction.
+          Every milestone reflects our growth as both a business and a trusted partner.
+        </p>
+        <a href="contact.html" class="btn-primary-custom mt-2">Work With Us</a>
+      </div>
+
+      <div class="col-lg-6 offset-lg-1">
+        <ul class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-dot"><i class="bi bi-flag-fill" style="font-size:0.7rem;"></i></div>
+            <div class="timeline-year">2010</div>
+            <h5>Company Founded</h5>
+            <p>ShieldXpert was established in Dubai with a focus on residential roof waterproofing.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">2</div>
+            <div class="timeline-year">2013</div>
+            <h5>Commercial Expansion</h5>
+            <p>Extended services to commercial properties and launched basement waterproofing division.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">3</div>
+            <div class="timeline-year">2016</div>
+            <h5>Regional Growth</h5>
+            <p>Opened operations in Abu Dhabi and Sharjah, crossing 200 projects completed.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">4</div>
+            <div class="timeline-year">2019</div>
+            <h5>Technology Upgrade</h5>
+            <p>Adopted advanced crystalline waterproofing and polyurea coating systems.</p>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-dot">5</div>
+            <div class="timeline-year">2022</div>
+            <h5>500 Projects Milestone</h5>
+            <p>Celebrated 500+ completed projects and expanded team to 50+ specialists.</p>
+          </li>
+          <li class="timeline-item" style="padding-bottom:0;">
+            <div class="timeline-dot"><i class="bi bi-star-fill" style="font-size:0.7rem;"></i></div>
+            <div class="timeline-year">Today</div>
+            <h5>Trusted Industry Leader</h5>
+            <p>Recognized as one of the UAE's most trusted waterproofing solution providers.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TEAM SECTION
+════════════════════════════════════════════════ -->
+<section class="section-padding" aria-labelledby="team-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Meet the Team</span>
+      <h2 class="section-title" id="team-heading">The Experts Behind Every Project</h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle mx-auto">
+        Our team combines decades of collective experience in waterproofing, civil engineering,
+        and construction project management.
+      </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <div class="team-avatar">KA</div>
+          <h5>Khalid Al-Mansouri</h5>
+          <span class="team-role">Founder & CEO</span>
+          <p>20+ years in construction and waterproofing. Leads strategy and business development across the UAE.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <div class="team-avatar">FH</div>
+          <h5>Fatima Hassan</h5>
+          <span class="team-role">Operations Director</span>
+          <p>Oversees project delivery, quality control, and ensures every job meets our high standards.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <div class="team-avatar">RJ</div>
+          <h5>Rajan Jayaraj</h5>
+          <span class="team-role">Chief Technical Officer</span>
+          <p>Specialist in advanced membrane systems and crystalline waterproofing with 18 years of field experience.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="team-card">
+          <div class="team-avatar">NA</div>
+          <h5>Nadia Al-Rashid</h5>
+          <span class="team-role">Client Relations Manager</span>
+          <p>Dedicated to ensuring client satisfaction from the first call to the final inspection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CERTIFICATIONS STRIP
+════════════════════════════════════════════════ -->
+<section class="section-padding-sm" style="background:var(--light-bg);" aria-label="Certifications">
+  <div class="container text-center">
+    <span class="section-label mb-3 d-block">Credentials</span>
+    <h3 class="section-title mb-4" style="font-size:1.6rem;">Licensed, Insured & Certified</h3>
+    <div class="row g-3 justify-content-center">
+      <div class="col-auto"><div class="badge-custom"><i class="bi bi-patch-check-fill"></i> UAE Licensed Contractor</div></div>
+      <div class="col-auto"><div class="badge-custom"><i class="bi bi-shield-check"></i> ISO 9001 Certified</div></div>
+      <div class="col-auto"><div class="badge-custom"><i class="bi bi-award"></i> DCCI Member</div></div>
+      <div class="col-auto"><div class="badge-custom"><i class="bi bi-check-circle"></i> Fully Insured</div></div>
+      <div class="col-auto"><div class="badge-custom"><i class="bi bi-leaf"></i> Eco-Compliant Materials</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="container text-center">
+    <h2>Want to Know More?</h2>
+    <p class="mb-4">Speak with our team today — we're happy to answer any questions.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="contact.html" class="btn-primary-custom" style="background:white;color:var(--primary);box-shadow:0 4px 14px rgba(0,0,0,0.15);">
+        Get in Touch
+      </a>
+      <a href="services.html" class="btn-outline-custom">
+        View Our Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">
+          <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Logo" />
+          <p>
+            ShieldXpert Waterproofing delivers professional, long-lasting waterproofing
+            solutions for residential and commercial properties across the UAE.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 col-6">
+        <h5>Our Services</h5>
+        <ul class="footer-links">
+          <li><a href="services.html#roof">Roof Waterproofing</a></li>
+          <li><a href="services.html#basement">Basement Waterproofing</a></li>
+          <li><a href="services.html#bathroom">Bathroom Waterproofing</a></li>
+          <li><a href="services.html#concrete">Concrete Repair</a></li>
+          <li><a href="services.html#tank">Water Tank Waterproofing</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h5>Contact Us</h5>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>123 Sheikh Zayed Road, Dubai, UAE</span></div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><span>+971 50 123 4567</span></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>info@shieldxpert.ae</span></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Mon – Sat: 8:00 AM – 6:00 PM</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6"><p>© 2026 ShieldXpert Waterproofing. All rights reserved.</p></div>
+        <div class="col-md-6 text-md-end"><p>Designed with <i class="bi bi-heart-fill" style="color:#17A2C4;"></i> for quality craftsmanship.</p></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

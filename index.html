@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShieldXpert Waterproofing – Professional waterproofing solutions for roofs, basements, bathrooms, and concrete structures." />
+  <title>ShieldXpert Waterproofing – Expert Waterproofing Solutions</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link href="css/style.css" rel="stylesheet" />
+
+  <!-- Hero section extra styles -->
+  <style>
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #1A8BAC 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 80px;
+    }
+
+    /* Decorative blobs */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -8%;
+      width: 560px; height: 560px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -25%;
+      left: -5%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* Wave at bottom of hero */
+    .hero-wave {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      line-height: 0;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #7FDFF5, #A8F0FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p.lead {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.1rem;
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+    }
+
+    .trust-badge i { color: #7FDFF5; font-size: 0.9rem; }
+
+    /* Hero image card */
+    .hero-visual {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-img-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-img-card .shield-icon {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.2));
+    }
+
+    .hero-img-card h3 {
+      color: #fff;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-img-card p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.875rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-services-list {
+      list-style: none;
+      padding: 0; margin: 0;
+      text-align: left;
+    }
+
+    .hero-services-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .hero-services-list li:last-child { border-bottom: none; }
+    .hero-services-list li i { color: #7FDFF5; }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      padding: 50px 0;
+    }
+
+    /* ── Fade-in animation ── */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-up:nth-child(1) { transition-delay: 0s; }
+    .fade-in-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-in-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-in-up:nth-child(4) { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-custom" aria-label="Main navigation">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand" href="index.html">
+      <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Waterproofing Logo" />
+      <span class="brand-text">
+        <span class="brand-name">ShieldXpert</span>
+        <span class="brand-tagline">Waterproofing Solutions</span>
+      </span>
+    </a>
+
+    <!-- Toggle -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Links -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item ms-lg-3">
+          <a href="contact.html" class="btn-primary-custom">Get a Free Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <!-- Left content -->
+      <div class="col-lg-6 hero-content">
+        <div class="badge-custom mb-3">
+          <i class="bi bi-award-fill"></i> Trusted Waterproofing Experts Since 2010
+        </div>
+
+        <h1>
+          Protect Your Property with <span>Expert Waterproofing</span>
+        </h1>
+
+        <p class="lead">
+          ShieldXpert delivers premium waterproofing solutions for roofs, basements,
+          bathrooms, and concrete structures — built to last, backed by warranty.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="services.html" class="btn-primary-custom">
+            Explore Services <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="contact.html" class="btn-outline-custom">
+            Get Free Consultation
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <div class="trust-badge"><i class="bi bi-patch-check-fill"></i> Licensed & Insured</div>
+          <div class="trust-badge"><i class="bi bi-shield-fill-check"></i> 10-Year Warranty</div>
+          <div class="trust-badge"><i class="bi bi-star-fill"></i> 500+ Projects</div>
+        </div>
+      </div>
+
+      <!-- Right visual card -->
+      <div class="col-lg-5 offset-lg-1 hero-visual">
+        <div class="hero-img-card">
+          <i class="bi bi-house-check-fill shield-icon"></i>
+          <h3>Complete Waterproofing Solutions</h3>
+          <p>From rooftop to foundation — we protect every inch of your structure.</p>
+          <ul class="hero-services-list">
+            <li><i class="bi bi-check-circle-fill"></i> Roof Waterproofing</li>
+            <li><i class="bi bi-check-circle-fill"></i> Basement Waterproofing</li>
+            <li><i class="bi bi-check-circle-fill"></i> Bathroom Waterproofing</li>
+            <li><i class="bi bi-check-circle-fill"></i> Concrete Repair & Protection</li>
+            <li><i class="bi bi-check-circle-fill"></i> Water Tank Waterproofing</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════════ -->
+<section class="stats-bar" aria-label="Key statistics">
+  <div class="container">
+    <div class="row g-0 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-number" data-count="500" data-suffix="+">0</span>
+          <span class="stat-label">Projects Completed</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-number" data-count="15" data-suffix="+">0</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-number" data-count="98" data-suffix="%">0</span>
+          <span class="stat-label">Client Satisfaction</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <span class="stat-number" data-count="10" data-suffix=" Yr">0</span>
+          <span class="stat-label">Warranty Offered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SERVICES OVERVIEW
+════════════════════════════════════════════════ -->
+<section class="section-padding" aria-labelledby="services-heading">
+  <div class="container">
+    <!-- Heading -->
+    <div class="text-center mb-5">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title" id="services-heading">Our Waterproofing Services</h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle mx-auto">
+        We offer a full range of waterproofing services designed to safeguard your
+        property against water damage, leakage, and structural deterioration.
+      </p>
+    </div>
+
+    <!-- Service Cards -->
+    <div class="row g-4">
+      <!-- Roof -->
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="service-card">
+          <div class="service-card-img" style="background: linear-gradient(135deg,#1E4E63,#2C6E8A);">
+            <i class="bi bi-house-roof"></i>
+          </div>
+          <div class="service-card-body">
+            <h4>Roof Waterproofing</h4>
+            <p>High-performance coatings and membranes that stop leaks and extend your roof's life.</p>
+            <a href="services.html#roof" class="learn-more">
+              Learn More <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Basement -->
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="service-card">
+          <div class="service-card-img" style="background: linear-gradient(135deg,#1A5E75,#2C6E8A);">
+            <i class="bi bi-grid-1x2"></i>
+          </div>
+          <div class="service-card-body">
+            <h4>Basement Waterproofing</h4>
+            <p>Interior and exterior basement systems that prevent moisture intrusion and mold growth.</p>
+            <a href="services.html#basement" class="learn-more">
+              Learn More <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bathroom -->
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="service-card">
+          <div class="service-card-img" style="background: linear-gradient(135deg,#0E7A96,#17A2C4);">
+            <i class="bi bi-droplet-half"></i>
+          </div>
+          <div class="service-card-body">
+            <h4>Bathroom Waterproofing</h4>
+            <p>Durable sub-tile membranes and wet-area treatments for showers, tubs, and floors.</p>
+            <a href="services.html#bathroom" class="learn-more">
+              Learn More <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concrete -->
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="service-card">
+          <div class="service-card-img" style="background: linear-gradient(135deg,#155A72,#2C6E8A);">
+            <i class="bi bi-bricks"></i>
+          </div>
+          <div class="service-card-body">
+            <h4>Concrete Repair</h4>
+            <p>Expert crack repair, surface treatment, and protective coatings for concrete structures.</p>
+            <a href="services.html#concrete" class="learn-more">
+              Learn More <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="services.html" class="btn-outline-primary-custom">
+        View All Services <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WHY CHOOSE US
+════════════════════════════════════════════════ -->
+<section class="section-padding" style="background:var(--light-bg);" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+
+      <!-- Left text -->
+      <div class="col-lg-5">
+        <span class="section-label">Why ShieldXpert</span>
+        <h2 class="section-title" id="why-heading">Built on Trust, Delivered with Precision</h2>
+        <div class="section-divider"></div>
+        <p>
+          With over 15 years in the industry, we combine cutting-edge materials with
+          skilled craftsmanship to deliver waterproofing solutions that truly last.
+          We never cut corners — your property's safety is our priority.
+        </p>
+        <a href="about.html" class="btn-primary-custom mt-3">About Our Company</a>
+      </div>
+
+      <!-- Right benefits grid -->
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-sm-6 fade-in-up">
+            <div class="benefit-item">
+              <div class="benefit-icon"><i class="bi bi-award"></i></div>
+              <div class="benefit-content">
+                <h5>Certified Experts</h5>
+                <p>All technicians are trained, certified, and continuously upskilled on modern waterproofing methods.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 fade-in-up">
+            <div class="benefit-item">
+              <div class="benefit-icon"><i class="bi bi-shield-lock-fill"></i></div>
+              <div class="benefit-content">
+                <h5>10-Year Warranty</h5>
+                <p>We stand behind every project with comprehensive warranties — your peace of mind is guaranteed.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 fade-in-up">
+            <div class="benefit-item">
+              <div class="benefit-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+              <div class="benefit-content">
+                <h5>Fast Turnaround</h5>
+                <p>Efficient project management means minimal disruption and timely delivery every time.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 fade-in-up">
+            <div class="benefit-item">
+              <div class="benefit-icon"><i class="bi bi-gem"></i></div>
+              <div class="benefit-content">
+                <h5>Premium Materials</h5>
+                <p>We source top-grade, eco-friendly products that outperform industry-standard alternatives.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 fade-in-up">
+            <div class="benefit-item">
+              <div class="benefit-icon"><i class="bi bi-currency-dollar"></i></div>
+              <div class="benefit-content">
+                <h5>Transparent Pricing</h5>
+                <p>No hidden fees. Clear, detailed quotes so you always know exactly what you're paying for.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 fade-in-up">
+            <div class="benefit-item">
+              <div class="benefit-icon"><i class="bi bi-headset"></i></div>
+              <div class="benefit-content">
+                <h5>24/7 Support</h5>
+                <p>Our team is available around the clock for emergencies and post-project follow-ups.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════════ -->
+<section class="section-padding" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Our Process</span>
+      <h2 class="section-title" id="process-heading">How We Work</h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle mx-auto">
+        A simple, streamlined process from first contact to project completion.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="process-step">
+          <div class="step-number">01</div>
+          <h5>Free Consultation</h5>
+          <p>Contact us for a no-obligation consultation. We assess your needs and site conditions.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="process-step">
+          <div class="step-number">02</div>
+          <h5>Site Inspection</h5>
+          <p>Our experts conduct a thorough on-site survey to identify problem areas and root causes.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="process-step">
+          <div class="step-number">03</div>
+          <h5>Custom Solution</h5>
+          <p>We design a tailored waterproofing plan with the best materials and techniques for your project.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 fade-in-up">
+        <div class="process-step">
+          <div class="step-number">04</div>
+          <h5>Expert Execution</h5>
+          <p>Our certified team applies the solution with precision, followed by thorough quality testing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════════════ -->
+<section class="section-padding" style="background:var(--light-bg);" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Client Reviews</span>
+      <h2 class="section-title" id="testimonials-heading">What Our Clients Say</h2>
+      <div class="section-divider center"></div>
+      <p class="section-subtitle mx-auto">
+        Hundreds of satisfied clients across residential and commercial properties trust ShieldXpert.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Testimonial 1 -->
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="testimonial-card">
+          <span class="quote-icon">❝</span>
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="testimonial-text">
+            "ShieldXpert completely resolved our persistent roof leakage issue. The team was
+            professional, punctual, and the results have been excellent for over two years now."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AK</div>
+            <div>
+              <p class="author-name">Ahmed Karimi</p>
+              <p class="author-location">Villa Owner, Dubai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="testimonial-card">
+          <span class="quote-icon">❝</span>
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="testimonial-text">
+            "The basement waterproofing they did for our commercial building is outstanding.
+            No more damp walls or musty smells. Highly recommended for any property owner."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SR</div>
+            <div>
+              <p class="author-name">Sara Rahman</p>
+              <p class="author-location">Property Manager, Abu Dhabi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="col-md-6 col-lg-4 fade-in-up">
+        <div class="testimonial-card">
+          <span class="quote-icon">❝</span>
+          <div class="testimonial-stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+          </div>
+          <p class="testimonial-text">
+            "Very satisfied with the bathroom waterproofing service. They were thorough,
+            clean, and finished the job ahead of schedule. Great value for money."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MJ</div>
+            <div>
+              <p class="author-name">Mohammed Jabir</p>
+              <p class="author-location">Apartment Owner, Sharjah</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA BANNER
+════════════════════════════════════════════════ -->
+<section class="cta-banner" aria-label="Call to action">
+  <div class="container text-center">
+    <h2>Ready to Protect Your Property?</h2>
+    <p class="mb-4">Get a free, no-obligation quote from our experts today.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="contact.html" class="btn-primary-custom" style="background:white;color:var(--primary);box-shadow:0 4px 14px rgba(0,0,0,0.15);">
+        Get Free Quote
+      </a>
+      <a href="tel:+971501234567" class="btn-outline-custom">
+        <i class="bi bi-telephone-fill me-2"></i>Call Us Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Brand -->
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-brand">
+          <img src="logos/IMG-20250911-WA0098.jpg" alt="ShieldXpert Logo" />
+          <p>
+            ShieldXpert Waterproofing delivers professional, long-lasting waterproofing
+            solutions for residential and commercial properties across the UAE.
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h5>Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-3 col-md-6 col-6">
+        <h5>Our Services</h5>
+        <ul class="footer-links">
+          <li><a href="services.html#roof">Roof Waterproofing</a></li>
+          <li><a href="services.html#basement">Basement Waterproofing</a></li>
+          <li><a href="services.html#bathroom">Bathroom Waterproofing</a></li>
+          <li><a href="services.html#concrete">Concrete Repair</a></li>
+          <li><a href="services.html#tank">Water Tank Waterproofing</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-3 col-md-6">
+        <h5>Contact Us</h5>
+        <div class="footer-contact-item">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>123 Sheikh Zayed Road, Dubai, UAE</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-telephone-fill"></i>
+          <span>+971 50 123 4567</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-envelope-fill"></i>
+          <span>info@shieldxpert.ae</span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="bi bi-clock-fill"></i>
+          <span>Mon – Sat: 8:00 AM – 6:00 PM</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p>© 2026 ShieldXpert Waterproofing. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p>Designed with <i class="bi bi-heart-fill" style="color:#17A2C4;"></i> for quality craftsmanship.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="js/main.js"></script>
+</body>
+</html>
